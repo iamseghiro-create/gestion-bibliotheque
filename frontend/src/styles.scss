@@ -1,0 +1,75 @@
+@use '@angular/material' as mat;
+
+:root {
+  --ink: #15231c;
+  --moss: #2f6b4f;
+  --sage: #8fbfa5;
+  --paper: #f3f7f4;
+  --mist: #d7e6dd;
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-body: 'Source Sans 3', 'Segoe UI', sans-serif;
+}
+
+html {
+  @include mat.theme((
+    color: (
+      theme-type: light,
+      primary: mat.$green-palette,
+      tertiary: mat.$chartreuse-palette,
+    ),
+    typography: (
+      plain-family: var(--font-body),
+      brand-family: var(--font-display),
+    ),
+    density: 0,
+  ));
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  color: var(--ink);
+  background:
+    radial-gradient(1200px 600px at 10% -10%, color-mix(in srgb, var(--sage) 35%, transparent), transparent 60%),
+    radial-gradient(900px 500px at 100% 0%, color-mix(in srgb, var(--mist) 80%, transparent), transparent 55%),
+    linear-gradient(180deg, #eef5f0 0%, var(--paper) 45%, #e7efe9 100%);
+  background-attachment: fixed;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.035;
+  background-image:
+    linear-gradient(var(--ink) 1px, transparent 1px),
+    linear-gradient(90deg, var(--ink) 1px, transparent 1px);
+  background-size: 48px 48px;
+  z-index: -1;
+}
+
+a {
+  color: inherit;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+.mat-mdc-form-field {
+  width: 100%;
+}

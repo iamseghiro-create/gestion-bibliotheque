@@ -1,0 +1,41 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea/
+*.iml
+.vscode/
+*.swp
+
+# Backend
+backend/target/
+backend/.mvn/wrapper/maven-wrapper.jar
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.angular/
+
+# Local MySQL (si utilisé)
+.mysql-data/
+.mysql.sock
+.mysql.pid
+.mysql.log
+*.log
+# Environment files
+.env.*
+!.env.example
+
+# Java
+*.class
+
+# Angular
+coverage/
+
+# Env
+.env
+.env.local
+# macOS
+._*
+.DS_Store

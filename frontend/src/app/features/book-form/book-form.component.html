@@ -1,0 +1,69 @@
+<section class="wrap" @fadeIn>
+  <a routerLink="/books" class="back">
+    <mat-icon>arrow_back</mat-icon>
+    Retour au catalogue
+  </a>
+
+  <h1>{{ isEdit ? 'Modifier le livre' : 'Ajouter un livre' }}</h1>
+  <p class="lead">
+    {{ isEdit ? 'Mettez à jour les informations du livre sélectionné.' : 'Renseignez les champs pour enrichir le catalogue.' }}
+  </p>
+
+  @if (loading) {
+    <mat-progress-bar mode="indeterminate"></mat-progress-bar>
+  }
+
+  @if (errorMessage) {
+    <div class="alert">{{ errorMessage }}</div>
+  }
+
+  <form [formGroup]="form" (ngSubmit)="submit()" class="form-panel">
+    <div class="grid">
+      <mat-form-field appearance="outline">
+        <mat-label>Titre</mat-label>
+        <input matInput formControlName="title" />
+        @if (form.get('title')?.touched && form.get('title')?.invalid) {
+          <mat-error>Titre obligatoire</mat-error>
+        }
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Auteur</mat-label>
+        <input matInput formControlName="author" />
+        @if (form.get('author')?.touched && form.get('author')?.invalid) {
+          <mat-error>Auteur obligatoire</mat-error>
+        }
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>ISBN</mat-label>
+        <input matInput formControlName="isbn" />
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Année de publication</mat-label>
+        <input matInput type="number" formControlName="publicationYear" />
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="full">
+        <mat-label>Catégorie</mat-label>
+        <mat-select formControlName="categoryId">
+          <mat-option [value]="null">Aucune</mat-option>
+          @for (cat of categories; track cat.id) {
+            <mat-option [value]="cat.id">{{ cat.name }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+    </div>
+
+    <mat-checkbox formControlName="available">Livre disponible</mat-checkbox>
+
+    <div class="actions">
+      <a mat-button routerLink="/books">Annuler</a>
+      <button mat-flat-button color="primary" type="submit" [disabled]="saving">
+        <mat-icon>{{ isEdit ? 'save' : 'add' }}</mat-icon>
+        {{ saving ? 'Enregistrement...' : (isEdit ? 'Enregistrer' : 'Créer') }}
+      </button>
+    </div>
+  </form>
+</section>

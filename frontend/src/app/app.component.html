@@ -1,0 +1,32 @@
+<header class="topbar">
+  <a routerLink="/books" class="brand">
+    <span class="brand-mark" aria-hidden="true"></span>
+    <span class="brand-text">
+      <strong>Bibliothèque</strong>
+      <small>Suptechnology</small>
+    </span>
+  </a>
+
+  <nav class="nav">
+    <a routerLink="/books" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: false }">
+      <mat-icon>menu_book</mat-icon>
+      Livres
+    </a>
+    <a routerLink="/loans" routerLinkActive="active">
+      <mat-icon>swap_horiz</mat-icon>
+      Emprunts
+    </a>
+    <a routerLink="/books/new" class="cta">
+      <mat-icon>add</mat-icon>
+      Nouveau livre
+    </a>
+  </nav>
+</header>
+
+<main class="page">
+  <router-outlet />
+</main>
+
+<footer class="footer">
+  <p>TP Noté — Intégration Spring Boot &amp; Angular · 4ème Année Full Stack · SEGHIRO MOHAMED</p>
+</footer>

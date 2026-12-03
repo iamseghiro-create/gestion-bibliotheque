@@ -1,0 +1,121 @@
+<section class="hero" @fadeIn>
+  <div>
+    <p class="eyebrow">Catalogue</p>
+    <h1>Gestion des livres</h1>
+    <p class="lead">Consultez, recherchez et administrez le fonds documentaire de la bibliothèque.</p>
+  </div>
+  <a mat-flat-button color="primary" routerLink="/books/new" class="hero-cta">
+    <mat-icon>library_add</mat-icon>
+    Ajouter un livre
+  </a>
+</section>
+
+<section class="toolbar" @fadeIn>
+  <mat-form-field appearance="outline" class="search-field">
+    <mat-label>Rechercher par auteur</mat-label>
+    <input matInput [(ngModel)]="searchAuthor" (keyup.enter)="search()" placeholder="Ex: Orwell" />
+    <button mat-icon-button matSuffix type="button" (click)="search()" aria-label="Rechercher">
+      <mat-icon>search</mat-icon>
+    </button>
+  </mat-form-field>
+
+  <mat-form-field appearance="outline" class="filter-field">
+    <mat-label>Filtrer</mat-label>
+    <mat-select [(ngModel)]="filterMode" (selectionChange)="onFilterChange()">
+      <mat-option value="all">Tous les livres</mat-option>
+      <mat-option value="available">Disponibles uniquement</mat-option>
+    </mat-select>
+  </mat-form-field>
+
+  <button mat-stroked-button type="button" (click)="searchAuthor=''; loadBooks()">
+    <mat-icon>refresh</mat-icon>
+    Réinitialiser
+  </button>
+</section>
+
+@if (loading) {
+  <mat-progress-bar mode="indeterminate" class="loader"></mat-progress-bar>
+}
+
+@if (errorMessage) {
+  <div class="alert error" @fadeIn>
+    <mat-icon>error_outline</mat-icon>
+    <div>
+      <strong>Erreur serveur</strong>
+      <p>{{ errorMessage }}</p>
+    </div>
+  </div>
+}
+
+@if (!loading && !errorMessage) {
+  <div class="table-shell" @listAnim>
+    <table mat-table [dataSource]="paged" class="book-table">
+      <ng-container matColumnDef="title">
+        <th mat-header-cell *matHeaderCellDef>Titre</th>
+        <td mat-cell *matCellDef="let book" class="book-row">
+          <a [routerLink]="['/books', book.id]" class="title-link">{{ book.title }}</a>
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="author">
+        <th mat-header-cell *matHeaderCellDef>Auteur</th>
+        <td mat-cell *matCellDef="let book" class="book-row">{{ book.author }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="year">
+        <th mat-header-cell *matHeaderCellDef>Année</th>
+        <td mat-cell *matCellDef="let book" class="book-row">{{ book.publicationYear }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="category">
+        <th mat-header-cell *matHeaderCellDef>Catégorie</th>
+        <td mat-cell *matCellDef="let book" class="book-row">
+          {{ book.category?.name || '—' }}
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="status">
+        <th mat-header-cell *matHeaderCellDef>Statut</th>
+        <td mat-cell *matCellDef="let book" class="book-row">
+          <span class="status" [class.ok]="book.available" [class.busy]="!book.available">
+            {{ book.available ? 'Disponible' : 'Emprunté' }}
+          </span>
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="actions">
+        <th mat-header-cell *matHeaderCellDef></th>
+        <td mat-cell *matCellDef="let book" class="book-row actions">
+          <a mat-icon-button [routerLink]="['/books', book.id]" matTooltip="Détail" aria-label="Détail">
+            <mat-icon>visibility</mat-icon>
+          </a>
+          <a mat-icon-button [routerLink]="['/books', book.id, 'edit']" aria-label="Modifier">
+            <mat-icon>edit</mat-icon>
+          </a>
+          <button mat-icon-button type="button" color="warn" (click)="deleteBook(book)" aria-label="Supprimer">
+            <mat-icon>delete</mat-icon>
+          </button>
+        </td>
+      </ng-container>
+
+      <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+      <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+    </table>
+
+    @if (filtered.length === 0) {
+      <div class="empty">
+        <mat-icon>menu_book</mat-icon>
+        <p>Aucun livre trouvé.</p>
+      </div>
+    }
+
+    <mat-paginator
+      [length]="filtered.length"
+      [pageIndex]="pageIndex"
+      [pageSize]="pageSize"
+      [pageSizeOptions]="[5, 10, 20]"
+      (page)="onPage($event)"
+      showFirstLastButtons>
+    </mat-paginator>
+  </div>
+}

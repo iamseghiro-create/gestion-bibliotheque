@@ -1,0 +1,80 @@
+@if (loading) {
+  <mat-progress-bar mode="indeterminate"></mat-progress-bar>
+}
+
+@if (errorMessage) {
+  <div class="alert" @fadeIn>
+    <mat-icon>search_off</mat-icon>
+    <div>
+      <strong>Livre introuvable</strong>
+      <p>{{ errorMessage }}</p>
+      <a mat-stroked-button routerLink="/books">Retour au catalogue</a>
+    </div>
+  </div>
+}
+
+@if (book && !loading) {
+  <article class="detail" @fadeIn>
+    <a routerLink="/books" class="back">
+      <mat-icon>arrow_back</mat-icon>
+      Catalogue
+    </a>
+
+    <div class="layout">
+      <div class="cover" aria-hidden="true">
+        <span>{{ book.title.charAt(0) }}</span>
+      </div>
+
+      <div class="content">
+        <p class="eyebrow">{{ book.category?.name || 'Sans catégorie' }}</p>
+        <h1>{{ book.title }}</h1>
+        <p class="author">par {{ book.author }}</p>
+
+        <dl class="meta">
+          <div>
+            <dt>ISBN</dt>
+            <dd>{{ book.isbn || '—' }}</dd>
+          </div>
+          <div>
+            <dt>Année</dt>
+            <dd>{{ book.publicationYear }}</dd>
+          </div>
+          <div>
+            <dt>Statut</dt>
+            <dd>
+              <span class="status" [class.ok]="book.available" [class.busy]="!book.available">
+                {{ book.available ? 'Disponible' : 'Emprunté' }}
+              </span>
+            </dd>
+          </div>
+        </dl>
+
+        <div class="actions">
+          <a mat-flat-button color="primary" [routerLink]="['/books', book.id, 'edit']">
+            <mat-icon>edit</mat-icon>
+            Modifier
+          </a>
+          <button mat-stroked-button color="warn" type="button" (click)="deleteBook()">
+            <mat-icon>delete</mat-icon>
+            Supprimer
+          </button>
+        </div>
+
+        @if (book.available) {
+          <div class="borrow-box">
+            <h2>Emprunter ce livre</h2>
+            <div class="borrow-row">
+              <mat-form-field appearance="outline" class="grow">
+                <mat-label>Nom de l'emprunteur</mat-label>
+                <input matInput [(ngModel)]="borrowerName" />
+              </mat-form-field>
+              <button mat-flat-button color="primary" type="button" (click)="borrow()" [disabled]="borrowing || !borrowerName.trim()">
+                {{ borrowing ? '...' : 'Emprunter' }}
+              </button>
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+  </article>
+}
